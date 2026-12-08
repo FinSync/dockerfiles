@@ -18,6 +18,11 @@ RUN sudo apt-get install -y libxml2-dev libxslt1-dev
 # for pdftk
 RUN sudo apt-get install -y pdftk
 
+# Active Storage refuses to boot with this image's libvips 8.12; the app uses ImageMagick
+USER root
+RUN apt-get remove -y libvips42
+USER circleci
+
 RUN sudo mkdir -p $APP_HOME $BUNDLE_PATH
 RUN sudo chown -R circleci:circleci $APP_HOME $BUNDLE_PATH
 WORKDIR $APP_HOME
